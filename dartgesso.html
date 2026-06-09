@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D&Artgesso — Remodelação | Steel Frame</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #8B1A1A;
+    --red-light: #B22222;
+    --red-dim: #6B1414;
+    --black: #111111;
+    --dark: #1A1A1A;
+    --mid: #2D2D2D;
+    --gray: #555;
+    --light-gray: #F5F5F5;
+    --white: #FFFFFF;
+    --border: #E0E0E0;
+    --font: 'Barlow', sans-serif;
+    --display: 'Barlow Condensed', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(17,17,17,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-brand {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+
+  .nav-brand span { color: var(--red-light); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 3px;
+    font-size: 13px !important;
+    letter-spacing: 0.08em !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--red-light) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 68px 5% 0;
+  }
+
+  .hero-bg-lines {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    padding-top: 60px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 24px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--red-light);
+  }
+
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(52px, 8vw, 90px);
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+
+  .hero-title .accent { color: var(--red-light); }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+    line-height: 1.65;
+    max-width: 500px;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    text-decoration: none;
+    padding: 14px 30px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 14px 24px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 3px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+  .hero-stats {
+    position: absolute;
+    right: 5%;
+    bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    z-index: 2;
+  }
+
+  .hero-stat {
+    text-align: right;
+  }
+
+  .hero-stat-num {
+    font-family: var(--display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .hero-stat-num span { color: var(--red-light); }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.3);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+  }
+
+  /* STRIP */
+  .strip {
+    background: var(--red);
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+  }
+
+  .strip-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .strip-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+  }
+
+  /* SECTION STYLES */
+  section { padding: 100px 5%; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--red-light);
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--black);
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 17px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--light-gray); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s;
+    cursor: default;
+  }
+
+  .service-card:hover { transform: translateY(-4px); z-index: 1; }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--red);
+    transition: width 0.3s ease;
+  }
+
+  .service-card:hover::after { width: 100%; }
+
+  .service-number {
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 700;
+    color: rgba(0,0,0,0.04);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+  }
+
+  .service-name {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: 0.01em;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* WHY US */
+  .why {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .why .section-title { color: var(--white); }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .why-point {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .why-point:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+
+  .why-point-num {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red-light);
+    letter-spacing: 0.1em;
+    padding-top: 2px;
+    min-width: 28px;
+  }
+
+  .why-point-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .why-point-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .why-big-number {
+    font-family: var(--display);
+    font-size: 160px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  .why-rating-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 36px 44px;
+    text-align: center;
+    min-width: 220px;
+  }
+
+  .why-rating-num {
+    font-family: var(--display);
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .why-stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 10px 0 8px;
+  }
+
+  .star { color: #FFB800; font-size: 18px; }
+
+  .why-rating-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .review-card {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .review-card::before {
+    content: '"';
+    font-family: var(--display);
+    font-size: 80px;
+    line-height: 1;
+    color: var(--red);
+    opacity: 0.15;
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-weight: 700;
+  }
+
+  .review-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+
+  .review-star { color: #FFB800; font-size: 14px; }
+
+  .review-text {
+    font-size: 15px;
+    color: var(--dark);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .review-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .review-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--black);
+  }
+
+  .review-date {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .contact .section-title { color: var(--white); }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+
+  .contact-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 18px; height: 18px; stroke: var(--red-light); }
+
+  .contact-item-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .contact-item-value {
+    font-size: 16px;
+    color: var(--white);
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  a.contact-item-value:hover { color: var(--red-light); }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .hours-day { color: rgba(255,255,255,0.5); }
+  .hours-time { color: rgba(255,255,255,0.85); font-weight: 500; }
+  .hours-closed { color: rgba(255,255,255,0.25); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-family: var(--font);
+    font-size: 15px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--red-light);
+  }
+
+  .form-textarea { resize: vertical; min-height: 110px; }
+
+  .form-select option { background: var(--dark); color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    background: #0A0A0A;
+    padding: 44px 5%;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-brand span { color: var(--red-light); }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.35);
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* INSTAGRAM LINK */
+  .instagram-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    transition: border-color 0.2s, color 0.2s;
+    margin-top: 8px;
+  }
+
+  .instagram-link:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero-stats { display: none; }
+    .why-layout, .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+    .why-big-number { font-size: 100px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 6%; }
+    .hero-content { padding-top: 40px; }
+    .strip { gap: 20px; font-size: 11px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 26 L18 10 L32 26" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11 26 L18 15 L25 26" stroke="#B22222" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-brand">D&<span>ARTGESSO</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#porquenos">Porquê nós</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+    <li><a href="#contacto" class="nav-cta">Pedir orçamento</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <svg class="hero-bg-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 600 L720 200 L1440 600" stroke="rgba(255,255,255,0.03)" stroke-width="1" fill="none"/>
+    <path d="M0 700 L720 300 L1440 700" stroke="rgba(178,34,34,0.07)" stroke-width="1" fill="none"/>
+    <path d="M0 500 L720 100 L1440 500" stroke="rgba(255,255,255,0.02)" stroke-width="1" fill="none"/>
+    <line x1="720" y1="0" x2="720" y2="900" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Viseu, Portugal</div>
+    <h1 class="hero-title">
+      Construção<br>que <span class="accent">dura</span><br>gerações
+    </h1>
+    <p class="hero-subtitle">
+      Especialistas em remodelação e Steel Frame em Viseu. Do projecto à entrega, com rigor, limpeza e prazos cumpridos.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">
+        Pedir orçamento gratuito
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="tel:+351913691017" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.09 2.18 2 2 0 012.07 0H5.07a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.02z"/></svg>
+        913 691 017
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">5<span>.0</span></div>
+      <div class="hero-stat-label">Google Maps</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">14</div>
+      <div class="hero-stat-label">Avaliações</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Remodelação
+  </div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Steel Frame
+  </div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Gesso & Acabamentos
+  </div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Prazos Garantidos
+  </div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Viseu · Portugal
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="services-header">
+    <div>
+      <div class="section-eyebrow">O que fazemos</div>
+      <h2 class="section-title">Serviços<br>especializados</h2>
+    </div>
+    <p class="section-body">Cada obra é tratada com o mesmo cuidado e atenção ao detalhe, seja uma pequena intervenção ou um projecto de construção completo.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="18" width="32" height="20" rx="1" stroke="#8B1A1A" stroke-width="2"/>
+        <path d="M6 18 L22 6 L38 18" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="18" y="26" width="8" height="12" rx="1" stroke="#8B1A1A" stroke-width="1.5"/>
+      </svg>
+      <div class="service-name">Remodelação</div>
+      <p class="service-desc">Transformamos espaços existentes com qualidade e rigor. Desde divisões individuais a remodelações completas de habitações em Viseu e arredores.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 36 L8 16 M36 36 L36 16" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8 16 L22 8 L36 16" stroke="#8B1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 36 L14 22 L30 22 L30 36" stroke="#8B1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="8" y1="36" x2="36" y2="36" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="service-name">Steel Frame</div>
+      <p class="service-desc">Construção a seco em estrutura metálica leve. Solução moderna, sustentável e rápida para casas novas ou ampliações com excelente desempenho térmico.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">03</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="28" height="28" rx="2" stroke="#111" stroke-width="2"/>
+        <path d="M14 20 Q22 14 30 20 Q22 26 14 20Z" stroke="#8B1A1A" stroke-width="1.5" fill="none"/>
+        <circle cx="22" cy="20" r="3" stroke="#8B1A1A" stroke-width="1.5"/>
+      </svg>
+      <div class="service-name">Gesso & Acabamentos</div>
+      <p class="service-desc">Trabalhos de gesso cartonado, tectos falsos, divisórias e todo o tipo de acabamentos interiores. Resultado final impecável e duradouro.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">04</div>
+      <svg class="service-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 34 L10 22 L22 12 L34 22 L34 34" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="22" cy="12" r="3" stroke="#8B1A1A" stroke-width="1.5"/>
+        <rect x="16" y="26" width="12" height="8" rx="1" stroke="#8B1A1A" stroke-width="1.5"/>
+        <line x1="10" y1="34" x2="34" y2="34" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="service-name">Casas Personalizadas</div>
+      <p class="service-desc">Projecto e construção de habitação personalizada. Trabalhamos consigo desde a concepção até à entrega das chaves, respeitando o seu orçamento e visão.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="porquenos">
+  <div class="section-eyebrow" style="color: var(--red-light);">
+    <span style="display:block;width:24px;height:2px;background:var(--red-light)"></span>
+    Porque escolher-nos
+  </div>
+  <h2 class="section-title">Qualidade que<br>fala por si</h2>
+
+  <div class="why-layout">
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-point-num">01</div>
+        <div>
+          <div class="why-point-title">Atenção ao detalhe desde o primeiro dia</div>
+          <div class="why-point-text">Avaliamos cada projecto com cuidado, oferecendo sugestões relevantes que fazem diferença no resultado final.</div>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-num">02</div>
+        <div>
+          <div class="why-point-title">Equipa profissional e educada</div>
+          <div class="why-point-text">Trabalhamos com respeito pelo seu espaço e pela sua família — limpeza garantida durante toda a obra.</div>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-num">03</div>
+        <div>
+          <div class="why-point-title">Prazos cumpridos</div>
+          <div class="why-point-text">Comprometemo-nos com datas e cumprimo-las. Sem surpresas, sem atrasos injustificados.</div>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-point-num">04</div>
+        <div>
+          <div class="why-point-title">Preço justo e transparente</div>
+          <div class="why-point-text">Orçamento detalhado sem letras pequenas. O preço acordado é o preço final.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-big-number">5.0</div>
+      <div class="why-rating-card">
+        <div class="why-rating-num">5.0</div>
+        <div class="why-stars">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+        <div class="why-rating-sub">14 avaliações Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="avaliacoes" style="background: var(--white);">
+  <div class="section-eyebrow">Avaliações</div>
+  <h2 class="section-title">O que dizem<br>os nossos clientes</h2>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span>
+      </div>
+      <p class="review-text">O Igor demonstra grande atenção aos detalhes desde o início. Avaliou cuidadosamente o projecto, oferecendo dicas altamente relevantes que fizeram toda a diferença no resultado final.</p>
+      <div class="review-author">
+        <div class="review-avatar">AP</div>
+        <div>
+          <div class="review-name">Ana Paula Silva Blezer</div>
+          <div class="review-date">Local Guide · Google Maps</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span>
+      </div>
+      <p class="review-text">Excelente profissional. Pronto a resolver todo e qualquer tipo de problema, muito atencioso. Satisfeito com o resultado que entrega!</p>
+      <div class="review-author">
+        <div class="review-avatar">GM</div>
+        <div>
+          <div class="review-name">Gilmar Moreira da Silva</div>
+          <div class="review-date">Google Maps</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span>
+      </div>
+      <p class="review-text">Trabalho e profissionalismo de excelência! Super recomendo! Foram super atenciosos, limpos e cumpriram todos os prazos. Sinceramente não conheço melhor em Viseu!!!</p>
+      <div class="review-author">
+        <div class="review-avatar">PF</div>
+        <div>
+          <div class="review-name">Paula Faia</div>
+          <div class="review-date">Google Maps</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="section-eyebrow" style="color: var(--red-light);">
+    <span style="display:block;width:24px;height:2px;background:var(--red-light)"></span>
+    Fale connosco
+  </div>
+  <h2 class="section-title">Peça o seu<br>orçamento</h2>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.09 2.18 2 2 0 012.07 0H5.07a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.02z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Telefone</div>
+          <a href="tel:+351913691017" class="contact-item-value">+351 913 691 017</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">E-mail</div>
+          <a href="mailto:w_igoralves@hotmail.com" class="contact-item-value">w_igoralves@hotmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Morada</div>
+          <div class="contact-item-value" style="font-size:14px;line-height:1.5">Rua Emídio Navarro, Nº12 2ºD<br>3500-122 Viseu, Portugal</div>
+        </div>
+      </div>
+
+      <div class="contact-item" style="flex-direction: column; gap: 12px;">
+        <div class="contact-item-label">Horário</div>
+        <div class="hours-grid">
+          <div class="hours-row"><span class="hours-day">Segunda</span><span class="hours-time">09–17h</span></div>
+          <div class="hours-row"><span class="hours-day">Quinta</span><span class="hours-time">09–17h</span></div>
+          <div class="hours-row"><span class="hours-day">Terça</span><span class="hours-time">09–17h</span></div>
+          <div class="hours-row"><span class="hours-day">Sexta</span><span class="hours-time">09–17h</span></div>
+          <div class="hours-row"><span class="hours-day">Quarta</span><span class="hours-time">09–17h</span></div>
+          <div class="hours-row"><span class="hours-day">Sábado</span><span class="hours-time">09–17h</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="contact-item-label" style="color:rgba(255,255,255,0.4);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Instagram</div>
+        <a href="https://www.instagram.com/w_igoralves_?igsh=MTV4aDNvdmdnbXJ3Mg==" target="_blank" class="instagram-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @w_igoralves_
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-input" placeholder="O seu nome">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefone</label>
+            <input type="tel" class="form-input" placeholder="+351 000 000 000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input type="email" class="form-input" placeholder="email@exemplo.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tipo de serviço</label>
+          <select class="form-select form-input">
+            <option value="" disabled selected>Seleccione um serviço</option>
+            <option>Remodelação</option>
+            <option>Steel Frame</option>
+            <option>Gesso & Acabamentos</option>
+            <option>Casa personalizada</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mensagem</label>
+          <textarea class="form-textarea" placeholder="Descreva o seu projecto..."></textarea>
+        </div>
+        <a href="mailto:w_igoralves@hotmail.com" class="btn-primary" style="justify-content: center; text-align: center;">
+          Enviar pedido de orçamento
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p style="font-size:12px;color:rgba(255,255,255,0.25);text-align:center;">NIF: 518168212 · Igor Alves, Unipessoal LDA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">D&<span>ARTGESSO</span></div>
+    <div class="footer-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#porquenos">Sobre</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="footer-copy">© 2025 Igor Alves, Unipessoal LDA · Viseu, Portugal</div>
+  </div>
+</footer>
+
+</body>
+</html>
